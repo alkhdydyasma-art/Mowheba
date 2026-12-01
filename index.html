@@ -474,6 +474,8 @@ details.sec-about p{margin:8px 0 0;line-height:1.9;max-width:80ch}
 .ux-sec-t span{font-size:13px;color:var(--ink-2);line-height:1.6}
 .ux-sec em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);padding:2px 8px;border-radius:99px;white-space:nowrap}
 .case-toggle{align-self:flex-start}
+.ux-status{margin:0;font-size:13.5px;line-height:1.8;padding:8px 12px;border-radius:10px;background:var(--warn-soft);color:var(--ink)}
+.ux-status b{color:var(--warn)}
 .ux-more{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;color:#fff;background:var(--brand);padding:6px 14px;border-radius:99px}
 .ux-more:hover,.ux-more:focus-visible{filter:brightness(1.12)}
 .codechip.ok{background:var(--good-soft);color:var(--good)}
@@ -1258,8 +1260,8 @@ function uxStory(){
   return '<section class="ux-block"><div class="ux-bh"><h2>مسار الأثر: من الترشيح إلى التأهل</h2><button class="ux-more" data-go="impact">قسم قياس الأثر كاملًا ←</button></div><ol class="ux-story">'+st.map((x,i)=>'<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span>'+codeChip(x[2])+'</li>').join("")+'</ol></section>';
 }
 function uxPending(){
-  const P=[["نتائج المقياس الوطني","لم تصدر بعد"],["نتائج بيبراس","لم تصدر بعد"],["مشاركة كانغارو","بانتظار التأكيد، ولا تُحتسب ضمن الأرقام"]];
-  return '<section class="ux-block"><div class="ux-bh"><h2>قيد الاستكمال</h2><span>تُضاف إلى الملف فور صدورها</span></div><ul class="ux-pend">'+P.map(p=>'<li><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></li>').join("")+'</ul></section>';
+  const P=[["اعتماد الخطة والتقارير","رُفعت لقائدة المدرسة في جمادى الأولى 1448هـ (نوفمبر 2026م)، بانتظار التوقيع والختم"],["نتائج المقياس الوطني","لم تصدر بعد"],["نتائج بيبراس","لم تصدر بعد"],["مشاركة كانغارو","بانتظار التأكيد، ولا تُحتسب ضمن الأرقام"]];
+  return '<section class="ux-block"><div class="ux-bh"><h2>قيد الاستكمال</h2><span>تُضاف إلى الملف فور اكتمالها</span></div><ul class="ux-pend">'+P.map(p=>'<li><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></li>').join("")+'</ul></section>';
 }
 function nStudents(){return tableRows("students",blk("students","list")).filter(r=>String(r.name||"").trim()).length}
 function kpiVal(pre,f){const r=kpiRow(pre);return r&&r.actual?r.actual:f}
@@ -1267,17 +1269,17 @@ function uxFacts(){
   const ev=S.evidence.length;
   return {
     identity:{lead:"بيانات المدرسة والمنسقة وفريق رعاية الموهوبات.",facts:[]},
-    plans:{lead:"خطة تشغيلية معتمدة للفصل الأول، بُنيت على استبانة الطالبات.",facts:[["40","مهمة في الخطة","خ-03"],["5","إجراءات من نتائج الاستبانة","م-07"],["1","مجلة للأسر «إشراقة موهبة»","خ-02"]]},
+    plans:{lead:"خطة تشغيلية للفصل الأول، بُنيت على استبانة الطالبات.",status:"الخطة رُفعت لقائدة المدرسة للاعتماد في جمادى الأولى 1448هـ (نوفمبر 2026م)، وهي بانتظار التوقيع والختم.",facts:[["40","مهمة في الخطة","خ-03"],["5","إجراءات من نتائج الاستبانة","م-07"],["1","مجلة للأسر «إشراقة موهبة»","خ-02"]]},
     students:{lead:"حصر الموهوبات من ترشيح المعلمات والمقياس والمسابقات.",facts:[[String(nStudents()),"طالبة في الحصر",""],["26","ترشيحًا من المعلمات","م-03"],[kpiVal("عدد المسجّلات",kpiVal("نسبة المرشّحات","11")),"مسجّلة في المقياس الوطني","ت-03"],["3","استمارات سلوكية","ح-02"]]},
     programs:{lead:"البرامج والمسابقات المنفّذة ونتائجها الموثّقة.",facts:[["4","أسابيع تدريب نسمو","ب-03"],["2","متأهلتان للمرحلة الثانية","ب-20"],[kpiVal("عدد المشاركات في أولمبياد","11"),"مشاركة في المسابقات","ت-06"],["31","محاولة في محاكي نسمو","م-05"]]},
     impact:{lead:"ربط البرامج بنتائجها، وحالة التحقق من كل رقم.",facts:[]},
     evidence:{lead:"كل الشواهد مرتّبة في مجلدات حسب الموضوع؛ اضغطي أي مجلد لفتحه.",facts:[[String(ev),"شاهدًا مرمّزًا",""]]},
-    reports:{lead:"مؤشرات الأداء والتقارير المرفوعة للقيادة.",facts:[["5","تقارير متابعة + محضر","ت-01"],[String(((S.sections.reports&&S.sections.reports.tables&&S.sections.reports.tables.kpi)||[]).length),"مؤشر أداء",""],["19","طالبة في الاستبانة","م-07"]]}
+    reports:{lead:"مؤشرات الأداء والتقارير المرفوعة للقيادة.",status:"التقارير الخمسة والمحضر رُفعت لقائدة المدرسة للاعتماد في جمادى الأولى 1448هـ (نوفمبر 2026م)، وهي بانتظار التوقيع والختم.",facts:[["5","تقارير متابعة + محضر","ت-01"],[String(((S.sections.reports&&S.sections.reports.tables&&S.sections.reports.tables.kpi)||[]).length),"مؤشر أداء",""],["19","طالبة في الاستبانة","م-07"]]}
   };
 }
 function uxSummary(key){
   const F=uxFacts()[key];if(!F)return "";
-  return '<section class="ux-sum"><p class="ux-lead">'+esc(F.lead)+'</p>'+(F.facts.length?'<div class="ux-facts">'+F.facts.map(f=>'<div class="ux-fact"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span>'+(f[2]?codeChip(f[2]):'')+'</div>').join("")+'</div>':'')+'</section>';
+  return '<section class="ux-sum"><p class="ux-lead">'+esc(F.lead)+'</p>'+(F.status?'<p class="ux-status"><b>حالة الاعتماد:</b> '+esc(F.status)+'</p>':'')+(F.facts.length?'<div class="ux-facts">'+F.facts.map(f=>'<div class="ux-fact"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span>'+(f[2]?codeChip(f[2]):'')+'</div>').join("")+'</div>':'')+'</section>';
 }
 function renderHomeRO(){
   const P=(S.sections.identity&&S.sections.identity.persona)||null;

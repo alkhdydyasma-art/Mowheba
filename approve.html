@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>اعتماد ملف الموهوبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4F1;--surface:#fff;--ink:#14302F;--ink-2:#4A5F5D;--line:#DDE3E0;--brand:#0F5552;--brand-soft:#E3EFED;--gold:#A9822F;--good:#1E7A4C;--good-soft:#E4F3EA;--bad:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,#0F3E3D,#1f6b66);color:#fff;padding:22px 16px 18px}
+header small{color:#E8C984;font-weight:600}
+header h1{margin:2px 0 0;font-size:22px;line-height:1.4}
+header p{margin:4px 0 0;font-size:13.5px;opacity:.9}
+main{max-width:560px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin:0 0 10px;font-size:16px}
+.step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;margin-inline-end:6px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item input{width:22px;height:22px;margin-top:2px;accent-color:var(--brand);flex:none}
+.item label{flex:1}
+.item b{display:block;font-size:15px}
+.item a{font-size:13px;color:var(--brand);font-weight:600}
+.pad-wrap{position:relative;border:2px dashed var(--line);border-radius:12px;background:#FBFCFB;touch-action:none}
+canvas#pad{display:block;width:100%;height:190px;border-radius:12px}
+.pad-hint{position:absolute;inset:0;display:grid;place-items:center;color:#9AA9A6;pointer-events:none;font-size:14px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+.link{all:unset;cursor:pointer;white-space:nowrap;color:var(--brand);font-weight:600;font-size:14px}
+.who{font-size:14px;color:var(--ink-2)}
+.who b{color:var(--ink)}
+.go{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;background:var(--good);color:#fff;font-weight:700;font-size:17px;padding:15px;border-radius:12px}
+.go[disabled]{opacity:.45;cursor:not-allowed}
+.msg{font-size:14px;text-align:center;margin:0}
+.msg.err{color:var(--bad)}
+.done{text-align:center}
+.done img{width:100%;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.alt{all:unset;cursor:pointer;display:block;text-align:center;margin-top:10px;color:var(--brand);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <small>المتوسطة الثانية بالمبرز · رعاية الموهوبات 1448هـ</small>
+  <h1>اعتماد قائدة المدرسة</h1>
+  <p>ثلاث خطوات سريعة: راجعي البنود، وقّعي بإصبعك، ثم أرسلي الاعتماد.</p>
+</header>
+<main id="form">
+  <section class="card">
+    <h2><span class="step">1</span>البنود المطلوب اعتمادها</h2>
+    <div class="item"><input type="checkbox" id="i1" checked><label for="i1"><b>الخطة التشغيلية لرعاية الموهوبات — الفصل الأول 1448هـ</b><a href="plan-1448.pdf" target="_blank" rel="noopener">عرض الخطة ↗</a></label></div>
+    <div class="item"><input type="checkbox" id="i2" checked><label for="i2"><b>تقارير المتابعة الخمسة</b><a href="rep-reports-1448.pdf" target="_blank" rel="noopener">عرض التقارير ↗</a></label></div>
+    <div class="item"><input type="checkbox" id="i3" checked><label for="i3"><b>محضر اجتماع لجنة رعاية الموهوبات</b><a href="rep-reports-1448.pdf" target="_blank" rel="noopener">عرض المحضر (آخر الملف) ↗</a></label></div>
+  </section>
+  <section class="card">
+    <h2><span class="step">2</span>التوقيع</h2>
+    <p class="who">المعتمِدة: <b>أ. صيته البقمي</b> — قائدة المدرسة</p>
+    <div class="pad-wrap"><canvas id="pad"></canvas><div class="pad-hint" id="hint">وقّعي هنا بإصبعك</div></div>
+    <div class="row"><span class="who" id="stamp"></span><button class="link" id="clear" type="button">مسح التوقيع</button></div>
+  </section>
+  <section class="card">
+    <h2><span class="step">3</span>الإرسال</h2>
+    <button class="go" id="go" type="button" disabled>اعتماد وإرسال إلى المنسقة</button>
+    <p class="msg" id="msg" style="margin-top:10px">يُنشأ نموذج اعتماد بتوقيعك وتاريخ اليوم، ثم ترسلينه عبر واتساب.</p>
+  </section>
+</main>
+<main id="done" hidden>
+  <section class="card done">
+    <h2>تم إنشاء نموذج الاعتماد ✓</h2>
+    <p class="msg">إذا لم تظهر نافذة المشاركة: اضغطي مطولًا على الصورة واختاري «مشاركة» أو «حفظ»، ثم أرسليها للمنسقة.</p>
+    <img id="out" alt="نموذج الاعتماد الموقّع">
+    <button class="alt" id="again" type="button">مشاركة مرة أخرى</button>
+    <a class="alt" id="dl" download="اعتماد-ملف-الموهوبات.png">حفظ الصورة</a>
+  </section>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const pad=$("pad"),ctx=pad.getContext("2d");let drawn=false,last=null,strokes=0;
+function fit(){const r=pad.getBoundingClientRect(),d=window.devicePixelRatio||1;const img=drawn?pad.toDataURL():null;pad.width=r.width*d;pad.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=2.6;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#0B2A6B";if(img){const i=new Image();i.onload=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(i,0,0,pad.width,pad.height);ctx.setTransform(d,0,0,d,0,0)};i.src=img}}
+fit();addEventListener("resize",fit);
+function pt(e){const r=pad.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+pad.addEventListener("pointerdown",e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);last=pt(e);ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle="#0B2A6B";ctx.fill()});
+pad.addEventListener("pointermove",e=>{if(!last)return;e.preventDefault();const p=pt(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;if(!drawn){drawn=true;$("hint").hidden=true}upd()});
+["pointerup","pointercancel","pointerleave"].forEach(t=>pad.addEventListener(t,()=>{if(last){strokes++;last=null;upd()}}));
+$("clear").onclick=()=>{ctx.clearRect(0,0,pad.width,pad.height);drawn=false;strokes=0;$("hint").hidden=false;upd()};
+const items=["i1","i2","i3"];items.forEach(i=>$(i).addEventListener("change",upd));
+function chosen(){return items.filter(i=>$(i).checked).map(i=>$(i).nextElementSibling.querySelector("b").textContent)}
+function upd(){$("go").disabled=!(drawn&&chosen().length)}
+function dates(d){let g="",h="",t="";try{g=d.toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"})+"م"}catch(e){g=d.toISOString().slice(0,10)}try{h=d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric"})}catch(e){}try{t=d.toLocaleTimeString("ar-SA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}catch(e){}return{g,h,t}}
+const D0=dates(new Date());$("stamp").textContent="التاريخ: "+(D0.h?D0.h+" — ":"")+D0.g;
+function wrap(c,text,max){const w=text.split(" "),out=[];let l="";w.forEach(x=>{const t=l?l+" "+x:x;if(c.measureText(t).width>max&&l){out.push(l);l=x}else l=t});if(l)out.push(l);return out}
+async function build(){
+  try{await document.fonts.load('700 30px "IBM Plex Sans Arabic"');await document.fonts.load('400 24px "IBM Plex Sans Arabic"')}catch(e){}
+  const W=1080,P=70,list=chosen(),now=new Date(),D=dates(now);
+  const c=document.createElement("canvas"),x=c.getContext("2d");c.width=W;c.height=1350;
+  x.direction="rtl";x.textAlign="right";const F=(w,s)=>w+" "+s+'px "IBM Plex Sans Arabic", system-ui, sans-serif';
+  x.fillStyle="#fff";x.fillRect(0,0,W,c.height);
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,"#1f6b66");g.addColorStop(1,"#0F3E3D");x.fillStyle=g;x.fillRect(0,0,W,210);
+  x.fillStyle="#E8C984";x.font=F(600,26);x.fillText("المتوسطة الثانية بالمبرز · الإدارة العامة للتعليم بالأحساء",W-P,70);
+  x.fillStyle="#fff";x.font=F(700,48);x.fillText("نموذج اعتماد قائدة المدرسة",W-P,135);
+  x.font=F(400,26);x.fillStyle="#DDEDEA";x.fillText("ملف رعاية الطالبات الموهوبات — العام الدراسي 1448هـ",W-P,180);
+  let y=290;x.fillStyle="#14302F";x.font=F(700,30);x.fillText("أعتمد البنود الآتية بعد الاطلاع عليها:",W-P,y);y+=30;
+  x.font=F(400,28);list.forEach((t,i)=>{y+=56;x.fillStyle="#1E7A4C";x.fillText("✓",W-P,y);x.fillStyle="#14302F";wrap(x,t,W-2*P-50).forEach((ln,j)=>{if(j)y+=42;x.fillText(ln,W-P-50,y)})});
+  y+=80;x.strokeStyle="#DDE3E0";x.lineWidth=2;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();
+  y+=60;x.fillStyle="#4A5F5D";x.font=F(400,26);x.fillText("المعتمِدة",W-P,y);x.fillStyle="#14302F";x.font=F(700,32);x.fillText("أ. صيته البقمي — قائدة المدرسة",W-P,y+46);
+  y+=110;x.fillStyle="#4A5F5D";x.font=F(400,26);x.fillText("التوقيع",W-P,y);
+  const sw=560,sh=sw*pad.height/pad.width;x.fillStyle="#FBFCFB";x.fillRect(W-P-sw,y+18,sw,sh);x.strokeStyle="#DDE3E0";x.strokeRect(W-P-sw,y+18,sw,sh);x.drawImage(pad,W-P-sw,y+18,sw,sh);
+  y+=sh+90;x.fillStyle="#4A5F5D";x.font=F(400,26);x.fillText("تاريخ ووقت الاعتماد",W-P,y);
+  x.fillStyle="#14302F";x.font=F(600,28);x.fillText((D.h?D.h+"  ·  ":"")+D.g+(D.t?"  ·  الساعة "+D.t:""),W-P,y+44);
+  const H=Math.max(y+140,1100);const o=document.createElement("canvas");o.width=W;o.height=H;const ox=o.getContext("2d");ox.drawImage(c,0,0);
+  ox.fillStyle="#F3F4F1";ox.fillRect(0,H-56,W,56);ox.fillStyle="#4A5F5D";ox.direction="rtl";ox.textAlign="center";ox.font=F(400,22);ox.fillText("وُقّع إلكترونيًا من جوال قائدة المدرسة",W/2,H-20);
+  return new Promise(r=>o.toBlob(b=>r({blob:b,url:o.toDataURL("image/png"),D}),"image/png"));
+}
+let made=null;
+async function share(){
+  const f=new File([made.blob],"اعتماد-ملف-الموهوبات.png",{type:"image/png"});
+  const text="اعتماد ملف رعاية الموهوبات — "+(made.D.h||made.D.g);
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text});return true}catch(e){if(e&&e.name==="AbortError")return true}}
+  return false;
+}
+$("go").onclick=async()=>{
+  $("go").disabled=true;$("msg").className="msg";$("msg").textContent="جارٍ تجهيز نموذج الاعتماد…";
+  try{made=await build();$("out").src=made.url;$("dl").href=made.url;$("form").hidden=true;$("done").hidden=false;scrollTo(0,0);await share()}
+  catch(e){$("msg").className="msg err";$("msg").textContent="تعذّر إنشاء النموذج، أعيدي المحاولة.";upd()}
+};
+$("again").onclick=async()=>{if(made&&!(await share()))alert("المشاركة غير متاحة في هذا المتصفح؛ اضغطي «حفظ الصورة» ثم أرسليها.")};
+})();
+</script>
+</body>
+</html>
