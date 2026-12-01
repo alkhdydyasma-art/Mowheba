@@ -474,6 +474,8 @@ details.sec-about p{margin:8px 0 0;line-height:1.9;max-width:80ch}
 .ux-sec-t span{font-size:13px;color:var(--ink-2);line-height:1.6}
 .ux-sec em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);padding:2px 8px;border-radius:99px;white-space:nowrap}
 .case-toggle{align-self:flex-start}
+.ux-more{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;color:#fff;background:var(--brand);padding:6px 14px;border-radius:99px}
+.ux-more:hover,.ux-more:focus-visible{filter:brightness(1.12)}
 .codechip.ok{background:var(--good-soft);color:var(--good)}
 .codechip.ok:hover,.codechip.ok:focus-visible{border-color:var(--good)}
 .codechip i{font-style:normal}
@@ -1241,8 +1243,8 @@ function renderImpact(){
   const I=(S.sections.impact&&S.sections.impact.impact)||null;if(!I)return "";
   let h='';
   h+='<section class="imp-sec"><div class="cv-h"><span class="cv-n">1</span><div><h3>النموذج المنطقي للبرامج</h3><p>من النشاط إلى الأثر، لكل برنامج رئيس</p></div></div><div class="lm"><div class="h">البرنامج</div><div class="h">النشاط</div><div class="h">المخرج</div><div class="h">النتيجة</div><div class="h">الأثر (يُقاس سنويًا)</div>'+I.logic.map(r=>'<div class="p">'+esc(r[0])+'</div><div class="c" data-l="النشاط">'+esc(r[1])+'</div><div class="c" data-l="المخرج">'+esc(r[2])+'</div><div class="c l3" data-l="النتيجة">'+esc(r[3])+'</div><div class="c l4" data-l="الأثر">'+esc(r[4])+'</div>').join("")+'</div></section>';
-  h+='<section class="imp-sec"><div class="cv-h"><span class="cv-n">2</span><div><h3>إطار مؤشرات الأداء مع حالة التحقق</h3><p>كل رقم بجانبه مصدره، وما لا شاهد له موسوم صراحة</p></div></div><div class="imp-legend">'+["موثّق","يحتاج شاهدًا","غير موثّق","مقترح"].map(stPill).join("")+'</div><div class="tbl-wrap"><table class="imp-t"><tr><th>المستوى</th><th>المؤشر</th><th>القيمة</th><th>المصدر</th><th>التحقق</th></tr>'+I.kpis.map(k=>'<tr><td><span class="lvl '+(LVL_CLS[k[0]]||"")+'">'+esc(k[0])+'</span></td><td>'+esc(k[1])+'</td><td><b>'+esc(k[2])+'</b></td><td>'+esc(k[3])+'</td><td>'+stPill(k[4])+'</td></tr>').join("")+'</table></div><p class="imp-note">'+esc(I.kpiNote)+'</p></section>';
-  h+='<section class="imp-sec"><div class="cv-h"><span class="cv-n">3</span><div><h3>تحليل نتائج محاكي نسمو</h3><p>قراءة علمية تفصل التحسّن على الأسئلة نفسها عن اكتساب المهارة</p></div></div>'+simChart(I.sim)+'<ul class="imp-note">'+I.simNotes.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ul></section>';
+  h+='<section class="imp-sec"><div class="cv-h"><span class="cv-n">2</span><div><h3>إطار مؤشرات الأداء مع حالة التحقق</h3><p>كل رقم بجانبه مصدره وحالة توثيقه</p></div></div><div class="imp-legend">'+["موثّق","يحتاج شاهدًا","غير موثّق","مقترح"].map(stPill).join("")+'</div><div class="tbl-wrap"><table class="imp-t"><tr><th>المستوى</th><th>المؤشر</th><th>القيمة</th><th>المصدر</th><th>التحقق</th></tr>'+I.kpis.map(k=>'<tr><td><span class="lvl '+(LVL_CLS[k[0]]||"")+'">'+esc(k[0])+'</span></td><td>'+esc(k[1])+'</td><td><b>'+esc(k[2])+'</b></td><td>'+esc(k[3])+'</td><td>'+stPill(k[4])+'</td></tr>').join("")+'</table></div><p class="imp-note">'+esc(I.kpiNote)+'</p></section>';
+  h+='<section class="imp-sec"><div class="cv-h"><span class="cv-n">3</span><div><h3>تحليل نتائج محاكي نسمو</h3><p>الجاهزية من المحاولة الأولى مقارنة بأفضل محاولة</p></div></div>'+simChart(I.sim)+'<ul class="imp-note">'+I.simNotes.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ul></section>';
   h+='<section class="imp-sec"><div class="cv-h"><span class="cv-n">4</span><div><h3>سجل التحسين واتخاذ القرار</h3><p>ما رصدته البيانات، وماذا قُرّر، وماذا حدث بعده</p></div></div><div class="tbl-wrap"><table class="imp-t"><tr><th>ما رصدته البيانات</th><th>القرار</th><th>المصدر</th><th>ما حدث بعده</th></tr>'+I.log.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join("")+'</table></div></section>';
   return h;
 }
@@ -1253,7 +1255,7 @@ function evByCode(c){return S.evidence.find(e=>e.code===c)}
 function codeChip(c){const e=evByCode(c);return e?'<button class="codechip ok" data-gal="'+esc(e.id)+'" title="موثّق — عرض الشاهد"><i>✓</i> موثّق · '+esc(c)+'</button>':'<span class="codechip off">'+esc(c)+'</span>'}
 function uxStory(){
   const st=[["26","ترشيحًا من المعلمات","م-03"],[kpiVal("عدد المسجّلات",kpiVal("نسبة المرشّحات","11")),"مسجّلة في المقياس الوطني","ت-03"],["4","أسابيع تدريب نسمو","ب-03"],["31","محاولة في محاكي نسمو","م-05"],["2","متأهلتان للمرحلة الثانية","ب-20"]];
-  return '<section class="ux-block"><div class="ux-bh"><h2>مسار الأثر: من الترشيح إلى التأهل</h2><span>كل خطوة مربوطة بشاهدها</span></div><ol class="ux-story">'+st.map((x,i)=>'<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span>'+codeChip(x[2])+'</li>').join("")+'</ol></section>';
+  return '<section class="ux-block"><div class="ux-bh"><h2>مسار الأثر: من الترشيح إلى التأهل</h2><button class="ux-more" data-go="impact">قسم قياس الأثر كاملًا ←</button></div><ol class="ux-story">'+st.map((x,i)=>'<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span>'+codeChip(x[2])+'</li>').join("")+'</ol></section>';
 }
 function uxPending(){
   const P=[["نتائج المقياس الوطني","لم تصدر بعد"],["نتائج بيبراس","لم تصدر بعد"],["مشاركة كانغارو","بانتظار التأكيد، ولا تُحتسب ضمن الأرقام"]];
