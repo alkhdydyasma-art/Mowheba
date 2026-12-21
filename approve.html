@@ -45,7 +45,7 @@ canvas#pad{display:block;width:100%;height:190px;border-radius:12px}
 <body>
 <header>
   <small>المتوسطة الثانية بالمبرز · رعاية الموهوبات 1448هـ</small>
-  <h1>اعتماد قائدة المدرسة</h1>
+  <h1>اعتماد مديرة المدرسة</h1>
   <p>ثلاث خطوات سريعة: راجعي البنود، وقّعي بإصبعك، ثم أرسلي الاعتماد.</p>
 </header>
 <main id="form">
@@ -57,7 +57,7 @@ canvas#pad{display:block;width:100%;height:190px;border-radius:12px}
   </section>
   <section class="card">
     <h2><span class="step">2</span>التوقيع</h2>
-    <p class="who">المعتمِدة: <b>أ. صيته البقمي</b> — قائدة المدرسة</p>
+    <p class="who">المعتمِدة: <b>أ. صيته البقمي</b> — مديرة المدرسة</p>
     <div class="pad-wrap"><canvas id="pad"></canvas><div class="pad-hint" id="hint">وقّعي هنا بإصبعك</div></div>
     <div class="row"><span class="who" id="stamp"></span><button class="link" id="clear" type="button">مسح التوقيع</button></div>
   </section>
@@ -101,18 +101,18 @@ async function build(){
   x.fillStyle="#fff";x.fillRect(0,0,W,c.height);
   const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,"#1f6b66");g.addColorStop(1,"#0F3E3D");x.fillStyle=g;x.fillRect(0,0,W,210);
   x.fillStyle="#E8C984";x.font=F(600,26);x.fillText("المتوسطة الثانية بالمبرز · الإدارة العامة للتعليم بالأحساء",W-P,70);
-  x.fillStyle="#fff";x.font=F(700,48);x.fillText("نموذج اعتماد قائدة المدرسة",W-P,135);
+  x.fillStyle="#fff";x.font=F(700,48);x.fillText("نموذج اعتماد مديرة المدرسة",W-P,135);
   x.font=F(400,26);x.fillStyle="#DDEDEA";x.fillText("ملف رعاية الطالبات الموهوبات — العام الدراسي 1448هـ",W-P,180);
   let y=290;x.fillStyle="#14302F";x.font=F(700,30);x.fillText("أعتمد البنود الآتية بعد الاطلاع عليها:",W-P,y);y+=30;
   x.font=F(400,28);list.forEach((t,i)=>{y+=56;x.fillStyle="#1E7A4C";x.fillText("✓",W-P,y);x.fillStyle="#14302F";wrap(x,t,W-2*P-50).forEach((ln,j)=>{if(j)y+=42;x.fillText(ln,W-P-50,y)})});
   y+=80;x.strokeStyle="#DDE3E0";x.lineWidth=2;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();
-  y+=60;x.fillStyle="#4A5F5D";x.font=F(400,26);x.fillText("المعتمِدة",W-P,y);x.fillStyle="#14302F";x.font=F(700,32);x.fillText("أ. صيته البقمي — قائدة المدرسة",W-P,y+46);
+  y+=60;x.fillStyle="#4A5F5D";x.font=F(400,26);x.fillText("المعتمِدة",W-P,y);x.fillStyle="#14302F";x.font=F(700,32);x.fillText("أ. صيته البقمي — مديرة المدرسة",W-P,y+46);
   y+=110;x.fillStyle="#4A5F5D";x.font=F(400,26);x.fillText("التوقيع",W-P,y);
   const sw=560,sh=sw*pad.height/pad.width;x.fillStyle="#FBFCFB";x.fillRect(W-P-sw,y+18,sw,sh);x.strokeStyle="#DDE3E0";x.strokeRect(W-P-sw,y+18,sw,sh);x.drawImage(pad,W-P-sw,y+18,sw,sh);
   y+=sh+90;x.fillStyle="#4A5F5D";x.font=F(400,26);x.fillText("تاريخ ووقت الاعتماد",W-P,y);
   x.fillStyle="#14302F";x.font=F(600,28);x.fillText((D.h?D.h+"  ·  ":"")+D.g+(D.t?"  ·  الساعة "+D.t:""),W-P,y+44);
   const H=Math.max(y+140,1100);const o=document.createElement("canvas");o.width=W;o.height=H;const ox=o.getContext("2d");ox.drawImage(c,0,0);
-  ox.fillStyle="#F3F4F1";ox.fillRect(0,H-56,W,56);ox.fillStyle="#4A5F5D";ox.direction="rtl";ox.textAlign="center";ox.font=F(400,22);ox.fillText("وُقّع إلكترونيًا من جوال قائدة المدرسة",W/2,H-20);
+  ox.fillStyle="#F3F4F1";ox.fillRect(0,H-56,W,56);ox.fillStyle="#4A5F5D";ox.direction="rtl";ox.textAlign="center";ox.font=F(400,22);ox.fillText("وُقّع إلكترونيًا من جوال مديرة المدرسة",W/2,H-20);
   return new Promise(r=>o.toBlob(b=>r({blob:b,url:o.toDataURL("image/png"),D}),"image/png"));
 }
 let made=null;
